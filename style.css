@@ -1,0 +1,552 @@
+
+/* =====================================
+   1. COLOR PALETTE
+   ===================================== */
+
+:root {
+    --background: #F7F3EA;
+    --surface: #EBE8DD;
+    --text: #493A2D;
+    --text-muted: #87735D;
+    --brown: #A88A72;
+    --sage: #8A9D82;
+    --border: #B8C2AE;
+}
+
+
+/* =====================================
+   2. GLOBAL SETTINGS
+   ===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   3. PAGE LAYOUT
+   ===================================== */
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 70px 40px;
+}
+
+
+/* =====================================
+   4. HEADER AND TYPOGRAPHY
+   ===================================== */
+
+header {
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin: 16px 0;
+}
+
+.subtitle {
+    font-size: 19px;
+    color: var(--text-muted);
+    max-width: 650px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+
+/* =====================================
+   5. CONTENT SECTIONS
+   ===================================== */
+
+section {
+    padding-bottom: 32px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* =====================================
+   6. RESEARCH QUESTION CALLOUT
+   ===================================== */
+
+.callout {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sage);
+    border-radius: 6px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.callout strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.callout p {
+    margin-bottom: 0;
+}
+
+
+/* =====================================
+   7. FOOTER
+   ===================================== */
+
+footer {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-top: 8px;
+}
+
+footer p {
+    margin-bottom: 6px;
+}
+
+
+/* =====================================
+   8. MOBILE RESPONSIVENESS
+   ===================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 32px 20px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .subtitle {
+        font-size: 17px;
+    }
+
+    .callout {
+        padding: 18px;
+    }
+
+}
+
+/* =====================================
+   9. METRIC CARDS
+   ===================================== */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.metric {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.metric-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.metric-value {
+    display: block;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin: 6px 0;
+}
+
+.metric-note {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+
+/* =====================================
+   10. HISTORICAL SALES CHART
+   ===================================== */
+
+.chart-container {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+}
+
+.chart-container h3 {
+    font-size: 16px;
+    margin: 0 0 24px;
+}
+
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 240px;
+    min-width: 540px;
+}
+
+.bar-column {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.bar {
+    width: 75%;
+    background-color: var(--brown);
+    border-radius: 3px 3px 0 0;
+}
+
+.bar.recent {
+    background-color: var(--sage);
+}
+
+.bar-value {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.bar-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0 12px;
+    font-size: 12px;
+}
+
+.chart-legend span:first-child {
+    color: var(--brown);
+}
+
+.chart-legend span:last-child {
+    color: #61765A;
+}
+
+@media (max-width: 600px) {
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        padding: 16px;
+    }
+
+}
+
+/* =====================================
+   11. SIMULATION INPUTS
+   ===================================== */
+
+form h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 28px;
+    margin-bottom: 4px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--sage);
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   12. SIMULATION BUTTON
+   ===================================== */
+
+button {
+    width: 100%;
+    padding: 14px 24px;
+    margin-top: 12px;
+    background-color: var(--text);
+    color: var(--background);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #705A45;
+}
+
+#simulationError {
+    color: #9B483C;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* =====================================
+   13. PROFIT HISTOGRAM
+   ===================================== */
+
+.histogram {
+    display: flex;
+    align-items: flex-end;
+    height: 220px;
+    gap: 2px;
+    border-bottom: 1px solid var(--border);
+}
+
+.histogram-bar {
+    flex: 1;
+    min-width: 0;
+    background-color: var(--sage);
+    border-radius: 2px 2px 0 0;
+}
+
+.histogram-bar.loss {
+    background-color: var(--brown);
+}
+
+.histogram-axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+
+/* =====================================
+   14. RESPONSIVE SIMULATION LAYOUT
+   ===================================== */
+
+@media (max-width: 600px) {
+
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .histogram {
+        height: 160px;
+    }
+
+}
+/* 15. Scenario selector */
+
+.scenario-selector {
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+/* 16. Read-only simulation parameters */
+
+input[readonly] {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+    cursor: default;
+    font-weight: 500;
+    appearance: textfield;
+}
+
+input[readonly]::-webkit-inner-spin-button,
+input[readonly]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[readonly]:focus {
+    outline: none;
+}
+
+#revenueScenario {
+    background-color: var(--background);
+    border: 1px solid var(--sage);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   17. DISPLAYED SIMULATION ASSUMPTIONS
+   ===================================== */
+
+.assumptions-grid {
+    display: grid;
+    gap: 28px;
+    margin-top: 24px;
+    margin-bottom: 32px;
+}
+
+.revenue-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.expense-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.assumption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.assumption-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.assumption-value {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+.assumptions-divider {
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+}
+
+.assumption .metric-note {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+
+    .revenue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .expense-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .assumption-value {
+        font-size: 22px;
+    }
+
+    .assumptions-grid {
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .revenue-grid,
+    .expense-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =====================================
+   18. METHODOLOGY TYPOGRAPHY
+   ===================================== */
+
+section h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 28px;
+    margin-bottom: 10px;
+}
+
+.formula {
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 16px 0;
+}
+
+@media (max-width: 600px) {
+
+    .formula {
+        font-size: 20px;
+    }
+
+}

@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profitability &amp; Risk | Monte Carlo Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <p class="eyebrow">COSC 6520 · Data Analytics</p>
+            <h1>Profitability &amp; Risk</h1>
+            <p class="subtitle">
+                A Monte Carlo simulation for the business I Co-Founded.
+            </p>
+        </header>
+
+        <section>
+            <h2>01 — Overview</h2>
+            <p>
+                This simulation explores how uncertainty in monthly
+                sales and operating expenses affects the profitability
+                of an e&#8209;commerce business selling honey, skincare,
+                and supplements.
+            </p>
+
+            <div class="callout">
+                <strong>Research Question</strong>
+                <p>
+                    How do fluctuations in revenue and operating
+                    expenses influence monthly profitability and
+                    the probability of financial loss?
+                </p>
+            </div>
+        </section>
+
+
+<section>
+    <h2>02 — Historical Sales</h2>
+
+    <p>
+        The model uses historical Shopify net sales
+        from December 2025 through November 2026.
+    </p>
+
+    <div class="metrics-grid">
+
+        <div class="metric">
+            <span class="metric-label">Total Net Sales</span>
+            <span class="metric-value" id="totalSales">—</span>
+            <span class="metric-note">COP · 12 months</span>
+        </div>
+
+        <div class="metric">
+            <span class="metric-label">Average Monthly Sales</span>
+            <span class="metric-value" id="averageSales">—</span>
+            <span class="metric-note">COP per month</span>
+        </div>
+
+    </div>
+
+    <div class="chart-container">
+        <h3>Monthly Net Sales</h3>
+
+        <div id="salesChart" class="bar-chart"></div>
+
+        <div class="chart-legend">
+            <span>■ First six months</span>
+            <span>■ Latest six months</span>
+        </div>
+
+        <p class="metric-note">
+            Source: Shopify Analytics · Millions of COP
+        </p>
+    </div>
+
+    <p id="salesInsight"></p>
+
+</section>
+
+<section>
+    <h2>03 — Simulation Parameters</h2>
+
+    <p>
+        Select one of the three business scenarios to
+        explore potential monthly profitability.
+        All monetary values are expressed in COP.
+    </p>
+
+    <form id="simulationForm">
+
+        <label class="scenario-selector">
+            Revenue Scenario
+
+            <select id="revenueScenario">
+                <option value="baseline">
+                    Current Business Conditions
+                </option>
+
+                <option value="historical">
+                    Full Historical Period
+                </option>
+
+                <option value="stress">
+                    Revenue Stress Test
+                </option>
+            </select>
+        </label>
+
+        <p id="scenarioDescription" class="metric-note">
+            Based on the most recent six months of Shopify sales.
+        </p>
+
+        <h3>Monthly Revenue</h3>
+
+        <p class="metric-note">
+            Triangular probability distribution
+        </p>
+
+        <div class="assumptions-grid revenue-grid">
+
+            <div class="assumption">
+                <span class="assumption-label">
+                    Minimum Revenue
+                </span>
+
+                <span class="assumption-value"
+                    id="displayMinRevenue">$48.85M</span>
+            </div>
+
+            <div class="assumption">
+                <span class="assumption-label">
+                    Most Likely Revenue
+                </span>
+
+                <span class="assumption-value"
+                    id="displayModeRevenue">$69.03M</span>
+            </div>
+
+            <div class="assumption">
+                <span class="assumption-label">
+                    Maximum Revenue
+                </span>
+
+                <span class="assumption-value"
+                    id="displayMaxRevenue">$86.17M</span>
+            </div>
+
+        </div>
+
+        <div class="assumptions-divider"></div>
+
+        <h3>Operating Expenses</h3>
+
+        <p class="metric-note">
+            Expense assumptions remain consistent across scenarios.
+        </p>
+
+        <div class="assumptions-grid expense-grid">
+
+            <div class="assumption">
+                <span class="assumption-label">
+                    Product Cost
+                </span>
+
+                <span class="assumption-value">
+                    17.3%
+                </span>
+            </div>
+
+            <div class="assumption">
+                <span class="assumption-label">
+                    Other Variable Expenses
+                </span>
+
+                <span class="assumption-value">
+                    30–36%
+                </span>
+
+                <span class="metric-note">
+                    Uniform probability distribution
+                </span>
+            </div>
+
+            <div class="assumption">
+                <span class="assumption-label">
+                    Fixed Monthly Expenses
+                </span>
+
+                <span class="assumption-value">
+                    $7,411,500
+                </span>
+
+                <span class="metric-note">COP</span>
+            </div>
+
+            <div class="assumption">
+                <span class="assumption-label">
+                    Simulation Trials
+                </span>
+
+                <span class="assumption-value">
+                    10,000
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Hidden values used by the simulation engine -->
+
+        <input type="hidden" id="minRevenue"
+            value="48847120">
+
+        <input type="hidden" id="modeRevenue"
+            value="69026885">
+
+        <input type="hidden" id="maxRevenue"
+            value="86167390">
+
+        <input type="hidden" id="cogs"
+            value="17.3">
+
+        <input type="hidden" id="minVariable"
+            value="30">
+
+        <input type="hidden" id="maxVariable"
+            value="36">
+
+        <input type="hidden" id="fixedCost"
+            value="7411500">
+
+        <input type="hidden" id="trials"
+            value="10000">
+
+        <button type="submit" id="runSimulation">
+            Run Monte Carlo Simulation
+        </button>
+
+        <p id="simulationError" role="alert"></p>
+
+    </form>
+</section>
+
+
+
+<section>
+    <h2>04 — Simulation Results</h2>
+
+    <p id="simulationStatus" aria-live="polite">
+        Run the simulation to generate results.
+    </p>
+
+    <div class="metrics-grid">
+
+        <div class="metric">
+            <span class="metric-label">
+                Expected Monthly Profit
+            </span>
+            <span class="metric-value" id="meanProfit">—</span>
+            <span class="metric-note">COP per month</span>
+        </div>
+
+        <div class="metric">
+            <span class="metric-label">
+                Probability of Loss
+            </span>
+            <span class="metric-value" id="lossProbability">—</span>
+            <span class="metric-note">Simulated risk</span>
+        </div>
+
+        <div class="metric">
+            <span class="metric-label">5th Percentile</span>
+            <span class="metric-value" id="percentile5">—</span>
+            <span class="metric-note">COP · Lower outcome</span>
+        </div>
+
+        <div class="metric">
+            <span class="metric-label">95th Percentile</span>
+            <span class="metric-value" id="percentile95">—</span>
+            <span class="metric-note">COP · Upper outcome</span>
+        </div>
+
+    </div>
+
+    <div class="chart-container">
+        <h3>Distribution of Monthly Profit</h3>
+
+        <div id="profitChart" class="histogram"></div>
+
+        <div id="profitAxis" class="histogram-axis"></div>
+
+        <div class="chart-legend">
+            <span>■ Loss</span>
+            <span>■ Profit</span>
+        </div>
+
+        <p class="metric-note">
+            Operating profit in millions of COP.
+            Bar height represents simulation frequency.
+        </p>
+    </div>
+
+    <div class="callout">
+        <strong>Interpretation</strong>
+        <p id="simulationInsight">
+            The interpretation will appear after running
+            the simulation.
+        </p>
+    </div>
+
+</section>
+
+
+<section>
+    <h2>05 — Methodology</h2>
+
+    <p>
+        This analysis follows the five steps of Monte Carlo
+        simulation described by Jaggia et al. in Chapter 16,
+        Section 16.3.
+    </p>
+
+    <h3>1. Data Collection</h3>
+
+    <p>
+        Twelve months of historical net sales were collected
+        from Shopify Analytics, covering December 2025 through
+        November 2026. Operating expense estimates were
+        provided by the business owner.
+    </p>
+
+    <h3>2. Random Number Generation and Assignment</h3>
+
+    <p>
+        Monthly revenue follows a triangular probability
+        distribution defined by a minimum, most likely,
+        and maximum value. Historical minimums, medians,
+        and maximums inform these parameters.
+    </p>
+
+    <p>
+        Other variable expenses follow a continuous uniform
+        distribution between 30% and 36% of net sales.
+        This assumes that no particular percentage within
+        the range is more likely than another.
+    </p>
+
+    <h3>3. Model Formulation</h3>
+
+    <div class="callout">
+        <strong>Monthly Operating Profit</strong>
+
+        <p class="formula">
+            P = R × (1 − C − V) − F
+        </p>
+
+        <p>
+            P = Monthly operating profit<br>
+            R = Monthly net sales<br>
+            C = Product cost percentage<br>
+            V = Other variable expense percentage<br>
+            F = Fixed monthly operating expenses
+        </p>
+    </div>
+
+    <p>
+        Product costs are held constant at 17.3% of revenue,
+        while fixed monthly expenses remain at COP $7,411,500.
+        Revenue and other variable expenses are treated as
+        independent random variables.
+    </p>
+
+    <h3>4. Performing and Repeating the Analysis</h3>
+
+    <p>
+        For each scenario, JavaScript generates 10,000
+        combinations of monthly revenue and variable expenses.
+        Operating profit is calculated and recorded for
+        every trial.
+    </p>
+
+    <p>
+        Three predefined revenue scenarios are evaluated
+        while maintaining consistent expense assumptions,
+        allowing the effect of changing revenue conditions
+        to be isolated.
+    </p>
+
+    <h3>5. Interpretation of Results</h3>
+
+    <p>
+        The simulated outcomes are summarized using the mean,
+        probability of operating loss, fifth percentile,
+        and ninety-fifth percentile.
+    </p>
+
+    <p>
+        The mean represents expected monthly operating profit.
+        The probability of loss measures the proportion of
+        simulations with negative profit. The fifth and
+        ninety-fifth percentiles describe the approximate
+        range containing the middle 90% of simulated outcomes.
+    </p>
+
+</section>
+
+
+        <section>
+            <h2>06 — Findings & Limitations</h2>
+            <p>
+                This simplified pilot model is intended to demonstrate
+                the application of Monte Carlo simulation to business
+                decision&#8209;making. All data and assumptions are hypothetical
+                and should not be used for actual business planning.
+                The model does not account for seasonality, market trends, 
+                or other factors that may influence revenue and expenses. 
+                Further research and more comprehensive data collection 
+                are recommended for a more robust analysis of profitability 
+                and risk in e&#8209;commerce businesses.
+            </p>
+        </section>
+
+        <footer>
+            <p>Marquette University · COSC 6520</p>
+            <p>Jaggia et al. — Chapter 16: Risk Analysis and Simulation</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
